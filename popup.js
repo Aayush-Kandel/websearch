@@ -110,6 +110,9 @@ document.body.append(app);
 const SpeechRecognition =
   window.SpeechRecognition || window.webkitSpeechRecognition;
 
+// true when running as the Chrome extension, false on a normal website
+const IS_EXTENSION = Boolean(globalThis.chrome?.runtime?.id);
+
 const DDG_HTML = "https://html.duckduckgo.com/html/";
 const DDG_IA = "https://api.duckduckgo.com/";
 const DDG_WEB = "https://duckduckgo.com/";
@@ -333,7 +336,7 @@ async function searchWikipedia(query, signal) {
 function openUrl(url) {
   const valid = safeUrl(url);
   if (!valid) return;
-  if (chrome.tabs?.create) {
+  if (globalThis.chrome?.tabs?.create) {
     chrome.tabs.create({ url: valid, active: true }).catch(() => {
       window.open(valid, "_blank", "noopener");
     });
@@ -343,7 +346,7 @@ function openUrl(url) {
 }
 
 function openBrowserSearch(query) {
-  if (chrome.search?.query) {
+  if (globalThis.chrome?.search?.query) {
     chrome.search.query({ text: query, disposition: "NEW_TAB" }).catch(() => {
       openUrl(`${DDG_WEB}?q=${encodeURIComponent(query)}`);
     });
@@ -612,7 +615,11 @@ function stopListening() {
 
 // open mic tab
 function openMicPermissionTab() {
-  const url = chrome.runtime.getURL("popup.html?grantMic=1");
+  if (!IS_EXTENSION) {
+    setStatus("Microphone access was blocked. Click the lock/site icon in the address bar, allow Microphone, then reload the page.", true);
+    return;
+  }
+  const url = chrome.runtime.getURL("index.html?grantMic=1");
   chrome.tabs.create({ url, active: true });
   setStatus("Allow microphone in the opened tab, then click Mic again.");
 }
@@ -686,12 +693,17 @@ async function startVoiceSearch() {
 
   // sidepanels suppress prompt
   const perm = await checkMicPermission();
-  if (perm === "prompt") {
+  if (perm === "prompt" && IS_EXTENSION) {
     openMicPermissionTab();
     return;
   }
   if (perm === "denied") {
-    setStatus("Microphone blocked. Allow it in Chrome site settings.", true);
+    setStatus(
+      IS_EXTENSION
+        ? "Microphone blocked. Allow it in Chrome site settings."
+        : "Microphone blocked. Click the lock/site icon in the address bar, allow Microphone, then reload the page.",
+      true
+    );
     return;
   }
 
@@ -799,6 +811,9 @@ async function readCurrentPage() {
   readButton.disabled = true;
 
   try {
+    if (!IS_EXTENSION) {
+      throw new Error("Reading other tabs only works in the AskWeb browser extension.");
+    }
     const [tab] = await chrome.tabs.query({ active: true, lastFocusedWindow: true });
     if (!tab?.id) throw new Error("No active tab found.");
 

@@ -1,6 +1,6 @@
 # AskWeb
 
-AskWeb is a Chrome/Chromium Manifest V3 side-panel browser extension built with zero HTML body markup (`popup.html` builds its entire interface from `popup.js`), Web Speech Recognition, and Text-to-Speech. It lets you search the web by text or voice and listen to search results or active webpages aloud.
+AskWeb is a Chrome/Chromium Manifest V3 side-panel browser extension built with zero HTML body markup (`index.html` builds its entire interface from `popup.js`), Web Speech Recognition, and Text-to-Speech. It lets you search the web by text or voice and listen to search results or active webpages aloud.
 
 ## Setup
 
@@ -8,7 +8,7 @@ AskWeb is a Chrome/Chromium Manifest V3 side-panel browser extension built with 
 2. Open `chrome://extensions` in Chrome (116 or newer) or a compatible Chromium browser.
 3. Turn on **Developer mode**.
 4. Click **Load unpacked** and select the folder containing `manifest.json`.
-5. Click **Mic** once if you want voice input—Chrome will open a tab (`popup.html?grantMic=1`) to ask for microphone permission. Click **Allow**, then return to the side panel.
+5. Click **Mic** once if you want voice input—Chrome will open a tab (`index.html?grantMic=1`) to ask for microphone permission. Click **Allow**, then return to the side panel.
 
 ## Run
 
@@ -19,4 +19,4 @@ AskWeb is a Chrome/Chromium Manifest V3 side-panel browser extension built with 
 
 ## Build
 
-No build step or package manager is required. All files (`manifest.json`, `background.js`, `popup.html`, `popup.css`, `popup.js`) run directly in the browser—after making edits, click **Reload** on the extension card in `chrome://extensions`.
+No build step or package manager is required. All files (`manifest.json`, `background.js`, `index.html`, `popup.css`, `popup.js`) run directly in the browser—after making edits, click **Reload** on the extension card in `chrome://extensions`.
