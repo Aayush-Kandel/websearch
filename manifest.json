@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "AskWeb",
+  "version": "1.1.0",
+  "description": "Search the web by text or voice, and listen to results or webpages.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "sidePanel",
+    "activeTab",
+    "scripting",
+    "tabs",
+    "search"
+  ],
+  "host_permissions": [
+    "https://html.duckduckgo.com/*",
+    "https://api.duckduckgo.com/*",
+    "https://en.wikipedia.org/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Open AskWeb"
+  },
+  "side_panel": {
+    "default_path": "popup.html"
+  }
+}

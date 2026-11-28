@@ -1,0 +1,85 @@
+/* base layout */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 260px;
+  font-family: system-ui, sans-serif;
+  font-size: 13px;
+  line-height: 1.4;
+}
+
+button, textarea, select, input {
+  font: inherit;
+}
+
+.app, #mainView, .results {
+  display: grid;
+  gap: 8px;
+}
+
+.app {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 12px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.spread {
+  justify-content: space-between;
+}
+
+/* form layout */
+textarea, select {
+  width: 100%;
+}
+
+textarea {
+  resize: vertical;
+}
+
+button.listening {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* card layout */
+.card, .settings {
+  padding: 8px;
+  border: 1px solid;
+  display: grid;
+  gap: 6px;
+}
+
+.card p, .muted {
+  margin: 0;
+}
+
+.url, .card a {
+  overflow-wrap: anywhere;
+}
+
+.url, .muted {
+  font-size: 12px;
+}
+
+.field {
+  display: grid;
+  gap: 4px;
+  margin-top: 6px;
+}
+
+.check {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+}
