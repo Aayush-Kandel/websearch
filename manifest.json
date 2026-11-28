@@ -23,6 +23,6 @@
     "default_title": "Open AskWeb"
   },
   "side_panel": {
-    "default_path": "popup.html"
+    "default_path": "index.html"
   }
 }
